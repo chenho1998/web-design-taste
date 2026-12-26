@@ -1,6 +1,6 @@
 ---
 name: web-design-taste
-description: Use whenever building, redesigning or reviewing a web page, landing page, slide deck, dashboard, diagram or UI component, so the result looks designed instead of "AI-made". Distilled from 10 open-source design skills (Hallmark, Taste Skill, UI/UX Pro Max, Jakub Krehel's skills, Diagram Design, Archify, Frontend Slides, Scroll World, Google Stitch Skills, AI Website Cloner). Rules only, no install steps or scripts.
+description: Use whenever building, redesigning or reviewing a web page, landing page, slide deck, dashboard, diagram or UI component, so the result looks designed instead of "AI-made". Distilled from 10 open-source design skills (Hallmark, Taste Skill, UI/UX Pro Max, Jakub Krehel's skills, Diagram Design, Archify, Frontend Slides, Scroll World, Google Stitch Skills, AI Website Cloner), plus Apple's design principles and Liquid Glass guidance. Rules only, no install steps or scripts.
 ---
 
 # Web design taste
@@ -12,13 +12,14 @@ accessibility, forms, touch and performance standards.
 ## 0. Workflow (do this every time)
 
 1. **Read the project first.** Existing fonts, tokens, framework, any DESIGN.md. A consistent house style is never a bug; reuse its tokens.
-2. **Classify the job.** What is it (software, product, service, place, deck, diagram)? Who is the visitor, and what is the ONE action they should take? Pick a tone that is an extreme ("warm and handmade", "stark and technical"), never "clean and modern".
-3. **Inventory what is real.** Real copy, real photos, real numbers. Anything missing becomes a visible placeholder slot, never an invented value.
-4. **Write the copy before the layout.** Plan the page screen by screen.
-5. **Write a short "Picks" block** before coding: palette (OKLCH), 1–2 fonts, radius, motion level, density.
-6. **Build the hero / first slide / focal element first**, check it, then the rest.
-7. **Check in a real browser** at 320, 390, 768, 1024, 1280×800, 1440, 1920. Check reduced motion, 200% zoom, dark mode separately.
-8. **Self-critique 1–5** on Hierarchy, Execution, Specificity, Restraint, Variety. Revise anything under 3. Then run the slop checklist (section 10).
+2. **Pick the mode.** Default rules below, or "Apple mode" (section 11) when the brief asks for an Apple-like, premium, calm or product-launch feel, or the product lives on Apple devices.
+3. **Classify the job.** What is it (software, product, service, place, deck, diagram)? Who is the visitor, and what is the ONE action they should take? Pick a tone that is an extreme ("warm and handmade", "stark and technical"), never "clean and modern".
+4. **Inventory what is real.** Real copy, real photos, real numbers. Anything missing becomes a visible placeholder slot, never an invented value.
+5. **Write the copy before the layout.** Plan the page screen by screen.
+6. **Write a short "Picks" block** before coding: palette (OKLCH), 1–2 fonts, radius, motion level, density.
+7. **Build the hero / first slide / focal element first**, check it, then the rest.
+8. **Check in a real browser** at 320, 390, 768, 1024, 1280×800, 1440, 1920. Check reduced motion, 200% zoom, dark mode separately.
+9. **Self-critique 1–5** on Hierarchy, Execution, Specificity, Restraint, Variety. Revise anything under 3. Then run the slop checklist (section 10).
 
 ## 1. Colour
 
@@ -126,7 +127,61 @@ accessibility, forms, touch and performance standards.
 - [ ] Horizontal scroll at 320px, focus ring missing, contrast under 4.5:1
 - [ ] Page ends on a bare email sign-up
 
+## 11. Apple design concepts ("Apple mode")
+
+From Apple's Human Interface Guidelines (design principles reintroduced June 2026) and its Liquid Glass design system, translated for the web. Use the ideas, never Apple's logo, product names, icons or page copy, and never make a page that could pass as Apple's.
+
+**The eight principles, as checks**
+- **Purpose:** name the one thing this page is for. Cut features and sections that don't serve it.
+- **Agency:** get people straight to the task or content. Any guided flow can be skipped. Every action can be undone or backed out of.
+- **Responsibility:** say plainly what the product does with people's data before asking for it. Ask only for what's needed.
+- **Familiarity:** use patterns people already know (standard nav, standard icons for standard actions). Once a control looks or behaves a certain way, it does so everywhere.
+- **Flexibility:** works with touch, mouse, keyboard and screen readers; keeps controls in the same place as the layout changes size.
+- **Simplicity:** simplicity is not minimalism. Keep what's important close and let the rest fall away. Every element earns its place; labels use exactly the words needed.
+- **Craft:** smooth motion, precise wording, polished details at every size. Prototype, test, throw away what doesn't work.
+- **Delight:** decide the one feeling the page should give (calm, energy, thrill) and let it shape everything. Delight is not decoration: it never gets in the way of the task.
+
+**Hierarchy, harmony, consistency**
+- Show hierarchy with layout, grouping and size, not with extra backgrounds, borders or colour. Strip decoration from bars and toolbars.
+- Content is the hero. Controls sit in a light layer that floats above content without taking focus.
+- Group toolbar items by function and how often they're used; move rarely used actions into a menu; keep the primary action (Done, Buy, Save) separate and the only tinted one.
+- Don't put an icon and a text label side by side in a way that reads as one button.
+- Same anatomy for a component everywhere: a menu always has the same parts (selection mark, icon, label, accessory) on phone and desktop.
+- Same icon for the same action everywhere; when no icon is instantly clear, use a text label.
+
+**Shapes**
+- Only three corner types: fixed radius, capsule (radius = half the height), concentric (inner radius = outer radius − padding).
+- Nested shapes are always concentric; no corners that look pinched or flared.
+- Capsules for touch and standout actions; on dense desktop layouts keep small controls as rounded rectangles.
+
+**Glass on the web** (use sparingly)
+- Glass is for the floating control layer only (nav bar, tab bar, toolbar, popover), never for content cards or whole sections.
+- Recipe: translucent tinted background (e.g. `oklch(98% 0.005 h / 0.6)`), `backdrop-filter: blur(20px) saturate(1.6)`, a 1px inner highlight border, the concentric radius.
+- Over busy imagery, add a dim layer behind modal glass; for a sheet pulled up for focused work, make the glass more opaque.
+- Fallbacks are required: `@media (prefers-reduced-transparency: reduce)` and browsers without `backdrop-filter` get a solid surface. Text on glass still meets 4.5:1 against the worst background behind it.
+- Use colour in controls sparingly so content colour shows through; tint only the primary action.
+- Edge fade where floating bars overlap scrolling content is functional, not decorative: one subtle fade per bar, never darkening content.
+
+**Type, colour and motion in Apple mode**
+- The system font stack (`system-ui, -apple-system, "SF Pro Text", "Segoe UI", sans-serif`) is allowed here on purpose, as the one deliberate exception to the "no system font" ban: it shows Apple's own font on Apple devices. Never download or self-host Apple's fonts; their licence covers Apple platforms only.
+- Bolder, left-aligned type for alerts, onboarding and headings; big, confident product headlines with tight tracking; generous whitespace.
+- Respect the user's text-size setting: sizes in `rem`, layouts that survive 200% text.
+- Colours tuned for light, dark and increased-contrast (`prefers-contrast: more`), not inverted.
+- Motion is physical and calm: springs with no bounce, sheets and menus grow from the control that opened them, transitions keep the person's place.
+- Touch targets at least 44×44px.
+
+**Apple mode checklist**
+- [ ] Can you say the page's one purpose in a sentence?
+- [ ] Is content the hero, with controls in a light floating layer?
+- [ ] Is glass only on floating controls, with a solid fallback?
+- [ ] Are all nested corners concentric?
+- [ ] Is the primary action the only tinted control?
+- [ ] Does the same icon mean the same thing everywhere?
+- [ ] Can every action be undone and every flow skipped?
+
 ## Sources
 
 The ten repositories, from the post by @iskunzhenbai (15 Dec 2026):
 tt-a1i/archify · Nutlope/hallmark · zarazhangrui/frontend-slides · nextlevelbuilder/ui-ux-pro-max-skill · oso95/scroll-world · cathrynlavery/diagram-design · Leonxlnx/taste-skill · google-labs-code/stitch-skills · jakubkrehel/skills · JCodesMore/ai-website-cloner-template
+
+Apple design: Human Interface Guidelines, Design principles (developer.apple.com/design/human-interface-guidelines/design-principles); Liquid Glass technology overview; WWDC25 session 356, "Get to know the new design system".
