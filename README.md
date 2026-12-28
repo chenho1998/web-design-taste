@@ -1,17 +1,18 @@
 # web-design-taste
 
-A design rulebook for AI-built websites, slide decks, dashboards and diagrams, so they look designed instead of AI-made.
+A rulebook that AI coding tools can read before building websites, slide decks, dashboards and diagrams, so the results look deliberately designed rather than machine-made.
 
-It merges the rules from 10 open-source design skills (Archify, Hallmark, Frontend Slides, UI/UX Pro Max, Scroll World, Diagram Design, Taste Skill, Google Stitch Skills, Jakub Krehel's skills, AI Website Cloner) into one skill, plus an optional "Apple mode" built from Apple's Human Interface Guidelines and Liquid Glass design system. The rules are written in my own words; no code or files from those repos are included. See `summary.md` for what each one does and links to the originals.
+It was written from scratch after studying ten open-source design skills and Apple's public design guidance. All rules are in our own words. No text, code, templates, images or other files from those sources are included. `CREDITS.md` lists every source with its licence, and `summary.md` describes what each source does.
 
-## Contents
+## What's here
 
-- `skills/web-design-taste/SKILL.md` — the skill: workflow, colour, type, layout, motion, copy, accessibility, slides, diagrams, Apple mode, and a final checklist.
-- `summary.md` — a summary of all 10 source skills.
-- `web-design-taste.zip` — the same files in one download.
+- `skills/web-design-taste/SKILL.md`: the rulebook itself (process, colour, type, layout, motion, copy, accessibility, slides, diagrams, an optional Apple-style mode, and a final checklist).
+- `summary.md`: a short overview of the ten source skills.
+- `CREDITS.md`: sources, licences and trademark notes.
+- `web-design-taste.zip`: the same files as one download.
 
-## Use it
+## How to use it
 
-Claude Code: copy `skills/web-design-taste` into `~/.claude/skills/` (or a project's `.claude/skills/`).
+Claude Code: copy the `skills/web-design-taste` folder into `~/.claude/skills/`, or into a project's `.claude/skills/`.
 
-Any other AI tool: paste `SKILL.md` into its instructions, or ask it to read the file before building a page.
+Other AI tools: paste `SKILL.md` into the tool's instructions, or ask it to read the file before it builds a page.
