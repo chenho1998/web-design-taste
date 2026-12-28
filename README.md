@@ -1,23 +1,21 @@
 # web-design-taste
 
-A rulebook that AI coding tools can read before building websites, slide decks, dashboards and diagrams, so the results look deliberately designed rather than machine-made.
+My design rulebook for anything that ends up on a screen: websites, landing pages, app screens, dashboards, slide decks and diagrams. I give it to AI coding tools so what they build looks intentional instead of generic.
 
-It was written from scratch after studying ten open-source design skills and Apple's public design guidance. All rules are in our own words. No text, code, templates, images or other files from those sources are included. `CREDITS.md` lists every source with its licence, and `summary.md` describes what each source does.
+## What's inside
 
-## What's here
+- `skills/web-design-taste/SKILL.md`: the full rulebook, in the order I use it: plan, foundations, building blocks, words, formats, ship check, and an optional Apple-style mode.
+- `summary.md`: the whole thing on one page.
+- `CREDITS.md`: a short note on influences and trademarks.
+- `LICENSE`: MIT.
+- `web-design-taste.zip`: everything above in one download.
 
-- `skills/web-design-taste/SKILL.md`: the rulebook itself (process, colour, type, layout, motion, copy, accessibility, slides, diagrams, an optional Apple-style mode, and a final checklist).
-- `summary.md`: a short overview of the ten source skills.
-- `CREDITS.md`: sources, licences and trademark notes.
-- `LICENSE`: MIT licence for this repo.
-- `web-design-taste.zip`: the same files as one download.
+## Using it
 
-## How to use it
+**Claude Code:** copy the `skills/web-design-taste` folder into `~/.claude/skills/`, or into a project's `.claude/skills/`.
 
-Claude Code: copy the `skills/web-design-taste` folder into `~/.claude/skills/`, or into a project's `.claude/skills/`.
-
-Other AI tools: paste `SKILL.md` into the tool's instructions, or ask it to read the file before it builds a page.
+**Other AI tools:** paste `SKILL.md` into the tool's instructions, or tell it to read the file before it builds anything.
 
 ## Licence
 
-MIT, copyright 2026 Chen Ho. See `LICENSE`. Credits for the sources that informed this work are in `CREDITS.md`.
+MIT, copyright 2026 Chen Ho. See `LICENSE`.

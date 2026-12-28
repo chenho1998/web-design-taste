@@ -1,183 +1,268 @@
 ---
 name: web-design-taste
-description: Read before you build, restyle or critique any web page, landing page, slide deck, dashboard, diagram or UI component, so the output looks deliberately designed rather than machine-made. An original rulebook written after studying ten open-source design skills and Apple's published design guidance (see CREDITS.md). Rules only; no scripts, no install steps.
+description: Chen's design rulebook. Read it before making, restyling or reviewing anything people will look at on a screen (websites, landing pages, app screens, dashboards, slide decks, diagrams, components) so it comes out looking intentional and human-made instead of generic. Includes an optional Apple-style mode. Rules and checklists only.
 ---
 
 # Web design taste
 
-One rulebook for everything visual. When two ideas pull in different directions,
-pick the quieter, stricter one. Accessibility, form and touch standards are not
-optional extras; they are part of the design.
+My rules for anything that ends up on a screen. They exist for one reason: most
+generated pages look the same, and I want mine to look like someone made a
+decision on every line.
 
-## 0. Process for every job
+Three beliefs sit under everything here:
 
-1. **Look before you touch.** Find the fonts, colour variables, framework and any design notes the project already has. A house style that is used consistently is a feature: keep it and build on its variables.
-2. **Choose a mode.** Use the base rules below, or switch to "Apple mode" (section 11) if the brief wants something that feels calm, premium, launch-day or native to Apple hardware.
-3. **Name the job.** What is being sold or shown, who arrives at the page, and what single thing should they do next? Describe the mood with a strong pair of words ("dusty and analogue", "cold and exact"). Bland pairs like "clean and modern" don't count.
-4. **List the real material.** Actual text, photos and figures. Where something is missing, leave an obvious labelled gap. Never fill it with made-up content.
-5. **Words come before boxes.** Draft the copy, then sketch the page one screen at a time.
-6. **Write down your choices** in a few lines before any code: colours in OKLCH, one or two typefaces, corner radius, how much motion, how dense.
-7. **Start with the focal point** (hero, opening slide, central shape), get it right, then build outward.
-8. **Look at it in a browser** at phone, tablet, laptop and wide-desktop sizes (for example 320, 390, 768, 1024, 1280, 1440 and 1920 px). Also try reduced motion, 200% zoom and dark mode on their own.
-9. **Grade yourself** from 1 to 5 on hierarchy, finish, specificity, restraint and variety. Anything below 3 gets reworked. Finish with the checklist in section 10.
+- **Restraint reads as confidence.** When unsure, take something away.
+- **Real beats pretty.** True content in a plain layout wins over invented content in a fancy one.
+- **Everyone has to be able to use it.** Contrast, focus, keyboard and zoom are design, not cleanup.
 
-## 1. Colour
+The file is in the order I use it: plan, set foundations, build, write, then check.
 
-- Define every colour once, as a custom property in `:root`. Components reach for role names such as `--text-muted`, not raw scale steps such as `--green-700`. No loose hex values or font stacks elsewhere.
-- Build colour in **OKLCH** as stepped scales: one neutral, one accent, and only the status colours you actually need.
-- The page background is a very light tint, lightness roughly 0.93 to 0.98, with a whisper of the accent hue (chroma around 0.01). In dark mode it sits near 0.12 to 0.18. Body text sits around 0.18 to 0.24. Avoid pure black, pure white and dead-grey neutrals with zero chroma.
-- **A single accent colour**, moderately saturated, reserved for signals: the main button, focus outlines, links. It should cover only a sliver of the screen. Everything else stays neutral and lets photos and the product supply colour.
-- Keep success, warning and error colours well away from the accent on the colour wheel, and give each colour exactly one job.
-- Dark mode is its own palette, not a flipped light mode. Calm the accent down and check contrast again.
-- When contrast fails, adjust lightness rather than swapping hue. Blend gradients in OKLab.
-- Minimum contrast: 4.5:1 for body text (7:1 is better) and 3:1 for large text, icons, focus outlines and input borders. Test the colours as they render.
-- **Never:** violet-to-blue, violet-to-pink or neon-cyan-on-black gradients; text filled with a gradient; the stock Tailwind indigo; lavender themes; soft blurry colour blobs; glowing edges on dark backgrounds.
+---
 
-## 2. Typography
+## Part 1: Plan before pixels
 
-- Two typefaces at most, one for headings and one for reading, plus an optional third for a single narrow use such as a logo or code. Three weights at most, spaced far apart.
-- **Overused for headlines:** Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Space Grotesk and Plus Jakarta Sans, and the plain system font. Fresher sans options include Geist, Satoshi, Manrope, Outfit, Archivo and Cabinet Grotesk; serif options include Fraunces, Source Serif 4, Instrument Serif and Cormorant. Use monospace for code and figures only, never as decoration.
-- Reading text is 16 px or larger (form inputs on iPhone must be exactly 16 px to stop zooming), with a unitless line height between 1.5 and 1.65 and lines of about 45 to 75 characters. Nothing on the page goes under 13 px.
-- Step sizes up by about a quarter each time from a 16 px base. A sensible ladder: 13 caption, 16 body, 18 small heading, 24 heading, 36 display. A landing-page headline lands near 72 px on a wide screen and near 38 px on a phone.
-- Large headlines get slightly negative letter spacing (about −0.02 to −0.04 em) and tight line height (1.0 to 1.15). Smaller headings take a touch less. Body text keeps normal spacing.
-- Build hierarchy with size and spacing; heavy weight on everything flattens it. Thin weights only at large sizes.
-- Use `text-wrap: balance` for headings and `text-wrap: pretty` for paragraphs. Use tabular figures wherever numbers line up or change.
-- Use sentence case. **Skip the small spaced-out capital labels above headings.** Keep italics for quotations, and don't pick out one word in a headline with colour or italics.
-- Use typographic quotes and a true ellipsis character. Load every weight that appears so the browser never fakes bold.
+**1.1 Respect what's already there.** If the project has fonts, colour variables, a component library or a design notes file, use them. Consistency inside a product matters more than my taste.
 
-## 3. Layout and spacing
+**1.2 Write a one-line brief.** Fill in: *This is a [thing] for [person], and the one thing they should do is [action].* If I can't fill it in, I'm not ready to design.
 
-- Space comes from one fixed scale that roughly doubles: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Allow yourself at most three small hand-tuned exceptions.
-- Group things with whitespace first, a background tint second and divider lines last. The space between groups is at least twice the space inside a group.
-- Content width tops out somewhere between 1280 and 1440 px, centred, with wide side margins on desktop and about 24 px on phones. Extra-wide screens get wider margins, not more columns.
-- Give sections generous, slightly uneven padding (more above than below) and let each section fill roughly one laptop screen.
-- The opening screen on a laptop shows a short headline of seven words or fewer, a single supporting sentence, and one or two actions, all without scrolling. Size it with `svh` or `dvh` rather than `vh`, and don't centre every element.
-- Escalate surfaces slowly: plain space, then a hairline, then a tinted panel, then a card. A card gets a border or a shadow, not both. **Never nest cards, never line up three identical icon cards**, and never add a coloured stripe down a card's edge.
-- Rounded shapes inside rounded shapes are concentric: the outer radius equals the inner radius plus the gap between them. One family of radii per page, sharper for finance and developer tools, softer for consumer products.
-- Clip horizontal overflow on the root with `overflow-x: clip` (not `hidden`), and never size anything to `100vw`. Use `minmax(0, 1fr)` grid tracks, `min-width: 0` on text inside flex rows and `flex-shrink: 0` on icons.
-- Let the content decide breakpoints, and reach for container queries first. On phones: single column, full-width buttons, tap targets at least 44 px with 8 px between them.
-- Keep stacking order on a short named scale (base, raised, dropdown, sticky, overlay, modal, toast) instead of random numbers.
+**1.3 Pick a feeling with an edge.** Two words that would rule things out: "sun-bleached and slow", "sharp and clinical", "loud and handmade". "Modern and clean" rules nothing out, so it doesn't count.
 
-## 4. Surfaces, icons, depth
+**1.4 Decide the mode.** Default mode is everything in this file. Apple-style mode (Part 7) replaces some defaults when the brief is calm, premium, product-launch, or made for Apple devices.
 
-- One shadow style for the whole page. A good default is a faint one-pixel ring plus a very soft, short drop shadow underneath, both at low opacity; in dark mode, swap it for a faint light ring. Leave a transparent one-pixel border in place so Windows high-contrast mode still draws an edge.
-- Give photos a barely visible inset outline so pale images don't melt into the page.
-- Use one SVG icon family (Lucide or Heroicons work well), with stroke width matched to the weight of nearby text, coloured with `currentColor`. **Emoji are not icons.** Brand logos are the real files, never traced or redrawn.
-- Wrap hover effects in `@media (hover: hover)`. Save blur for the backdrop behind a modal.
+**1.5 Gather the truth.** Collect the real words, images, prices, dates and numbers. Anything missing gets a clearly marked empty slot. I never make up a stat, a quote, a client logo or a person.
 
-## 5. Motion
+**1.6 Words first.** Write the copy, then plan the page one viewport at a time, then design.
 
-- Start from no animation and add only what earns it. Animate transform and opacity (filter and clip-path when needed). `transition: all` is off limits.
-- Timing: tiny feedback about 120 to 150 ms, menus around 250 ms, sheets and dialogs 350 to 450 ms. Leaving should be quicker than arriving, about two thirds of the time.
-- Ease out when things arrive, run linearly only for progress bars and loops, and use springs with zero bounce (in CSS, a steep ease-out curve stands in).
-- Popovers and dialogs grow in from just under full size (about 96 to 98%) and expand from the control that opened them. A pressed button dips to about 96% for a moment.
-- When rows appear in sequence, offset each by a few tens of milliseconds and keep the whole run under about half a second. Allow at most one reveal effect per page, and keep content visible even if scripts fail.
-- **Avoid:** bounce, parallax on text, hijacked scrolling, 3D tilt, custom cursors, auto-rotating carousels or tabs, fading in every card on scroll, the same lift on every hovered card. Anything that keeps moving past five seconds needs a pause button.
-- Every animation has a `prefers-reduced-motion` version, usually a plain cross-fade or no movement at all.
+**1.7 Note my picks.** Before coding, write five lines: palette, typefaces, corner style, motion level, density. It keeps me honest later.
 
-## 6. Copy
+**1.8 Nail one thing first.** Build the first viewport (or first slide, or the central node) to a finished standard before touching the rest.
 
-- Rival test: if a sentence could sit unchanged on a competitor's site, it isn't specific enough. Section titles describe what's in the section ("Fresh pastry before 7 am"), not generic labels like "Features" or "Why choose us".
-- The main headline says what this is and who or where it's for, in two to eight words. The first screen carries at least one concrete, true detail.
-- Button labels are a verb plus a thing, one to five words ("Reserve a seat"). Not "Learn more", "Discover", "Explore" or "OK". The main action uses the same label everywhere it appears.
-- Keep text lean: roughly 60 to 80 words per screen, around 450 visible words and six to nine sections per page, paragraphs of one or two short sentences, lists of four items or fewer.
-- **Words to drop:** seamless, robust, empower, elevate, unlock, delve, tapestry, cutting-edge, leverage, world-class, bespoke, nestled, journey, ecosystem, landscape. **Sentence shapes to drop:** the "it isn't this, it's that" reversal, "unleash the power of", "bid farewell to", "whether you're one kind of person or another", vague claims of worldwide trust.
-- Never invent numbers, quotes, customer logos, uptime figures or fake batch numbers. No placeholder people or companies, and no row of three or four big stats under the headline.
-- Error messages sit next to the field and say how to fix the problem, without "Oops" or exclamation marks. Empty states say what belongs here and offer one next step. Cut filler such as "successfully" and "please".
+---
 
-## 7. Controls, forms, accessibility
+## Part 2: Foundations
 
-- Each view has one solid primary button. If there are more than three secondary actions, tuck them into a menu. Buttons run 44 to 52 px tall on marketing pages and 32 to 40 px inside apps, with the tap area padded out to 44 px.
-- Design every state a control can be in: resting, hovered, keyboard-focused, pressed, disabled, busy, invalid and selected. Disabled controls are dimmed to about half, show a not-allowed cursor and use the real `disabled` attribute.
-- Keyboard focus is always visible at 3:1 contrast. Never remove the outline without a replacement, and make sure sticky headers don't cover it.
-- Every field has a real label (placeholder text is not a label), the right input type and `autocomplete` value, and errors linked through `aria-describedby`. Move focus to the first error, and never block pasting.
-- Prefer native HTML elements. Toasts use `role="status"`. Closing a dialog puts focus back on the control that opened it.
-- Never stop people zooming (`maximum-scale=1` is out). The layout reflows at 320 px wide and holds up at 200% zoom. Colour alone never carries meaning.
-- Speed: modern image formats with `srcset`, width and height on every image, `font-display: swap`, lazy loading below the fold, skeleton screens for anything slower than a second.
+### Colour
 
-## 8. Special formats
+- **Tokens only.** Every colour is a CSS custom property declared once in `:root`. Components use purpose names (`--surface`, `--text-quiet`, `--action`), never raw shades. No stray hex codes in components.
+- **OKLCH, in scales.** One neutral scale, one accent scale, and status colours only if the page actually shows status.
+- **Warm the neutrals slightly.** Background around 93 to 98% lightness with a faint lean toward the accent hue; text around 18 to 24% lightness. Pure `#000` and `#fff` look harsh and cheap. Dark mode background sits around 12 to 18%.
+- **One accent, used like a highlighter.** It marks the main button, links and focus rings, and covers a small fraction of the screen. Photography and the product carry the rest of the colour.
+- **One meaning per colour.** Success, warning and error sit far from the accent hue so nobody mistakes a warning for a button.
+- **Dark mode gets its own tuning.** Lower the accent's saturation and recheck every contrast pair rather than inverting.
+- **Fix contrast with lightness,** not by switching hue. Interpolate gradients in OKLab so they don't go muddy.
+- **Contrast floors:** 4.5:1 for normal text (I aim for 7:1), 3:1 for headings, icons, input outlines and the focus indicator. Measure, don't eyeball.
+- **Off the table:** purple-to-blue or purple-to-pink gradients, cyan on near-black, gradient-filled text, default Tailwind indigo, lavender everything, blurred glowing orbs, neon outlines.
 
-**Slide decks:** design on a fixed 16:9 canvas at 1920 by 1080 and scale the whole canvas to the screen. First ask whether the deck will be presented (one idea and up to three bullets per slide) or read alone (more text, four to eight bullets or a few cards). If a slide overflows, split it; never shrink the text. Rather than asking abstract style questions, show three real opening slides: a safe one, a bold one and an unexpected one. A single well-timed entrance sequence beats effects scattered everywhere. Match pace to mood: slow fades for cinematic decks, quick 200 to 300 ms moves for business decks, serif type and space for calm ones.
+### Type
 
-**Diagrams:** before drawing, ask whether a short paragraph or a small table would explain it better. Keep to about nine boxes, a dozen arrows and two highlighted elements; past that, make an overview diagram plus detail diagrams. Removing things is usually the biggest improvement. Arrows bend at right angles, never run diagonally or cross on top of each other, and carry short labels (about 14 characters) on a solid backing. Give each category its own fixed colour and put the legend in a strip along the bottom. No drop shadows, small corner radii. Everything important must be readable in a still image; nothing may hide behind hover. Common forms: system architecture, flowchart, sequence, state machine, entity relationship, timeline, swimlane, two-by-two, tree, layered stack, Sankey, Gantt, customer journey.
+- **Two families maximum:** one for display, one for reading. A third is allowed only for a single narrow job (a wordmark, code samples). Three weights maximum, far apart (for example 400, 600, 800).
+- **Fonts I avoid for headlines** because they signal "default": Poppins, Inter, Montserrat, Roboto, Plus Jakarta Sans, Lato, Space Grotesk, Open Sans, and the bare system font (except in Apple-style mode). **Fonts I like:** Geist, Satoshi, Manrope, Outfit, Archivo, Cabinet Grotesk; serifs Fraunces, Source Serif 4, Instrument Serif, Cormorant. Monospace only where the content is code or data.
+- **Reading comfort:** body at least 16 px, line height 1.5 to 1.65 written without units, lines 45 to 75 characters long. Nothing smaller than 13 px. Form fields exactly 16 px so iPhones don't zoom in.
+- **A modest scale.** Multiply by about 1.25 from 16 px. My default set: 13, 16, 18, 24, 36. Big marketing headlines go to roughly 72 px on desktop and 38 px on a phone.
+- **Tight big type.** Large headings get negative tracking (about −0.02 em to −0.04 em) and line height 1.0 to 1.15. Body text is left at normal tracking.
+- **Hierarchy through size and space,** not by bolding everything. Light weights only at large sizes.
+- **Polish:** `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs, tabular numerals in prices, tables and timers, real curly quotes and a real ellipsis, and every weight actually loaded.
+- **Habits I don't use:** title case, small letter-spaced capital labels above headings, a single word in a headline singled out by colour or italics. Italics are for quotations.
 
-**Scroll-driven story pages:** keep one art style across every scene, make the cut between clips seamless, and never let the camera reverse direction at a cut. Put the drama inside each clip and keep the scroll-to-progress mapping plain. Text per scene: a tiny label, a short title and one sentence. Reduced motion shows still frames. Generated video costs money, so get approval before using it.
+### Space and layout
 
-**Design-system handoff:** keep a single DESIGN.md as the reference: overall mood, every colour with a name, value and job, type choices, component styles and layout rules. When writing prompts for design tools, use proper interface vocabulary ("top bar with brand mark and primary links") rather than loose phrasing ("a menu up top").
+- **One spacing scale:** 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. I allow myself three off-scale tweaks per page, no more.
+- **Grouping order:** separate with space first, a tinted background second, a line last. Space between groups should be at least twice the space inside one.
+- **Width:** content caps at 1280 to 1440 px and is centred. Margins about 24 px on phones and much wider on desktop. Very wide screens get more margin, never more columns.
+- **Rhythm:** sections roughly one laptop screen tall, with more padding on top than bottom, and not every section the same height.
+- **The first viewport** on a 1280 × 800 screen holds a headline no longer than seven words, one supporting sentence and one or two actions. Use `svh` or `dvh` units, not `vh`. Left-aligned or asymmetric beats centring everything.
+- **Surfaces escalate slowly:** empty space, then a thin line, then a tinted area, then a card. Cards take a border or a shadow, never both. No cards inside cards, no row of three identical icon cards, no coloured bar down one edge.
+- **Corners:** one radius family per page. Nested corners are concentric (outer radius = inner radius + padding). Sharp suits finance and developer tools; softer suits consumer products.
+- **Overflow safety:** `overflow-x: clip` on the root, never width `100vw`, grid tracks as `minmax(0, 1fr)`, `min-width: 0` on flexible text, `flex-shrink: 0` on icons.
+- **Responsive:** breakpoints where the content breaks, container queries where possible. On phones: one column, full-width buttons, 44 px touch targets with at least 8 px between them.
+- **Layers:** a short named z-index scale (base, raised, dropdown, sticky, overlay, modal, toast), never arbitrary numbers.
 
-**Learning from existing sites:** study how a site is put together and describe the recipe in your own words. Rebuild a site only if you own it or have permission. Its typefaces, logos, photos and text belong to whoever made them.
+---
 
-## 9. Dashboards and app UI
+## Part 3: Building blocks
 
-- One sans face plus monospace for numbers, tabular figures, and tighter spacing (8 to 32 px).
-- Product shots show the real product doing its real work, never a pretend dashboard made of grey boxes.
-- Charts get legends, tooltips and accessible colours, and never rely on colour alone. Every figure says where it came from.
+### Depth and imagery
 
-## 10. Final checklist (any yes means it fails)
+- One shadow recipe for the whole page: a barely visible 1 px ring and a short, soft drop, both very low opacity. In dark mode, a faint light ring instead. Keep a transparent 1 px border so forced-colour modes still show the edge.
+- Images get a hairline inset outline so light photos don't bleed into the background.
+- Blur is reserved for the backdrop behind a modal (or for glass in Apple-style mode).
+- Hover effects live inside `@media (hover: hover)`.
 
-- [ ] Violet, blue or cyan gradients, gradient-filled text, glowing blobs or the stock indigo
-- [ ] A small capitalised label sitting above a heading
-- [ ] The stock template: hero, three matching feature cards, call to action, four-column footer
-- [ ] Emoji used as icons, fake browser or phone frames, strings of dot-separated metadata, a "Learn more" arrow link
-- [ ] Made-up statistics, quotes, logos, names or success messages
-- [ ] An overused headline font, more than two typefaces, or pure black or white
-- [ ] Cards inside cards, a border and a shadow on the same card, identical hover on every card
-- [ ] `transition: all`, bounce, parallax text, fade-ins on every section, or no reduced-motion version
-- [ ] Buzzwords, the "isn't this, it's that" reversal, or buttons that don't start with a verb
-- [ ] Sideways scrolling at 320 px, a missing focus outline, or text under 4.5:1 contrast
-- [ ] A page that ends on nothing but an email sign-up box
+### Icons and logos
 
-## 11. Apple-style design ("Apple mode")
+- One SVG icon set for the whole product (Lucide or Heroicons), coloured with `currentColor`, stroke weight matched to the text beside it.
+- Emoji are never icons.
+- Brand logos are the official files, never redrawn.
 
-Written in our own words after reading Apple's public Human Interface Guidelines and its material on the Liquid Glass design language, then adapted for websites. Borrow the thinking only. Don't use Apple's logo, product names, icons, imagery or wording, and don't build anything that could be mistaken for an Apple page. This repo is not affiliated with or endorsed by Apple.
+### Buttons and controls
 
-**Eight questions to ask of the page**
-- **Purpose:** can you say in one sentence what the page is for? Remove anything that doesn't help with that.
-- **Agency:** do people reach what they came for quickly? Can they skip any walkthrough and back out of or reverse any action?
-- **Responsibility:** before you ask for personal data, have you said plainly what happens to it? Are you asking only for what you need?
-- **Familiarity:** do navigation, icons and controls behave the way people expect from elsewhere, and does each control behave the same every time it appears?
-- **Flexibility:** does it work by touch, mouse, keyboard and screen reader, and do controls stay put as the window changes size?
-- **Simplicity:** fewer things is not the goal; clarity is. Put what matters within easy reach and let the rest recede. Each element and each label should be as short as it can be while staying clear.
-- **Craft:** does it look and move well at every size, with careful wording and finished details? Try things, test them, discard what fails.
-- **Delight:** what one feeling should a visitor leave with (calm, excitement, focus)? Let that guide every choice, and never let charm slow down the task.
+- One filled primary button per view. More than three secondary actions go into a menu.
+- Heights: 44 to 52 px on marketing pages, 32 to 40 px in app interfaces with the hit area padded to 44 px.
+- Every control has all its states designed: rest, hover, focus-visible, pressed, disabled, loading, error, selected.
+- Disabled means: about 50% opacity, `cursor: not-allowed`, and the real `disabled` attribute.
+- Focus rings are always visible, at least 3:1 contrast, and never hidden behind a sticky header.
 
-**Structure**
-- Express importance through position, grouping and size before reaching for extra fills, borders or colour. Toolbars and bars stay plain.
-- The content leads. Controls live on a thin layer that hovers over the content and doesn't compete with it.
-- Arrange toolbar items by what they do and how often they're used. Send rare actions into a menu. The main action (Save, Buy, Done) stands apart and is the only coloured control.
-- Avoid placing an icon and a separate text label so close that they read as a single button.
-- A component keeps the same parts in the same order on every screen size, and a given action always uses the same icon. If no icon is obvious, use a word.
+### Forms
 
-**Corners**
-- Use only three kinds: a fixed radius, a pill (radius equal to half the height), or a radius derived from its container (container radius minus the padding).
-- Any rounded shape inside another is concentric with it, so corners never look squeezed or splayed.
-- Pills suit touch targets and stand-out actions. On compact desktop layouts, small controls stay as rounded rectangles.
+- Real `<label>` on every field. Placeholder text is a hint, not a label.
+- Correct `type` and `autocomplete` on every input. Never block paste.
+- Errors sit under the field, are linked with `aria-describedby`, and say how to fix the problem. On submit, focus jumps to the first error.
 
-**Frosted glass on the web** (sparingly)
-- Glass belongs only to floating controls such as a top bar, tab bar, toolbar or popover. Content cards and page sections stay solid.
-- A starting point: a lightly tinted, partly transparent background, a background blur of around 20 px with a small saturation boost, a faint light edge inside the border, and the concentric radius from above.
-- Over busy photos, dim the content behind a modal glass panel. When a panel opens for focused work, make it more opaque.
-- Always provide a solid fallback: for `@media (prefers-reduced-transparency: reduce)` and for browsers without `backdrop-filter`. Text on glass must still pass 4.5:1 against the busiest thing that can scroll behind it.
-- Keep controls mostly colourless so the content's colours come through; only the main action is tinted.
-- Where a floating bar overlaps scrolling content, one gentle fade at its edge helps legibility. Don't stack fades or darken the content.
+### Motion
 
-**Type, colour and motion in this mode**
-- Here the system font stack (`system-ui, -apple-system, "SF Pro Text", "Segoe UI", sans-serif`) is allowed, as the single intended exception to the rule against system fonts in section 2: Apple devices then show their built-in typeface. Never download, bundle or self-host Apple's fonts, because their licence limits them to Apple platforms.
-- Headlines are large, confident and tightly spaced; alerts, onboarding and headings use heavier, left-aligned type; whitespace is generous.
-- Honour the visitor's text-size setting: size type in `rem` and make sure layouts still work with text at 200%.
-- Tune colours separately for light mode, dark mode and high contrast (`prefers-contrast: more`) rather than inverting.
-- Motion feels physical and unhurried: springs without overshoot, panels and menus that grow from the control that opened them, transitions that keep the visitor oriented.
-- Tap targets are at least 44 by 44 px.
+- **Default is still.** Something moves only if the motion explains a change.
+- Animate `transform` and `opacity` (sometimes `filter` or `clip-path`). Never `transition: all`.
+- **Timings:** 120 to 150 ms for small feedback, about 250 ms for menus, 350 to 450 ms for dialogs and drawers. Exits run at roughly two thirds of the entrance time.
+- **Curves:** ease-out for things arriving, linear only for loaders and loops, springs with no overshoot.
+- **Scale:** popovers and dialogs start at 96 to 98% size and grow from their trigger. Pressed buttons shrink briefly to about 96%.
+- **Lists:** stagger rows 30 to 50 ms apart and finish within about half a second.
+- **One reveal per page at most,** and content is visible even if JavaScript never runs.
+- **Never:** bounce, parallax on text, scroll hijacking, tilt effects, custom cursors, auto-advancing carousels or tabs, every card fading in, every card lifting on hover. Anything that moves for more than five seconds has a pause control.
+- **Always:** a `prefers-reduced-motion` alternative (a simple fade or nothing).
 
-**Apple-mode checklist**
-- [ ] The page's purpose fits in one sentence.
-- [ ] Content leads, with controls on a light floating layer.
-- [ ] Glass appears only on floating controls and has a solid fallback.
+### Accessibility and performance
+
+- Native elements before custom ones. Toasts use `role="status"`. Dialogs return focus to whatever opened them.
+- Never disable zoom. Layouts reflow at 320 px and survive 200% zoom. Colour is never the only signal.
+- Images in WebP or AVIF with `srcset` and explicit width and height. `font-display: swap`. Lazy-load below the fold. Skeletons for anything that takes over a second.
+
+---
+
+## Part 4: Words
+
+- **The swap test.** If a sentence would still make sense on a competitor's site, it's too vague. Rewrite until it could only be about this thing.
+- **Headings describe contents.** "Open till 2 am on Fridays", not "Features" or "Why us".
+- **The main headline** names what this is and who or where it's for, in two to eight words. Somewhere on the first screen there's one solid, true fact.
+- **Buttons start with a verb** and name the object, one to five words: "Book a fitting", "Download the menu". The main action has the same label everywhere.
+- **Budget:** about 60 to 80 words per viewport, about 450 words per page, six to nine sections, paragraphs of one or two short sentences, lists of four or fewer.
+- **Words I cut on sight:** seamless, robust, empower, elevate, unlock, delve, tapestry, cutting-edge, leverage, world-class, bespoke, nestled, journey, ecosystem, landscape.
+- **Patterns I cut on sight:** the "this isn't X, it's Y" twist, "unleash the power of", "say farewell to", "whether you're a this or a that", "trusted by teams everywhere".
+- **Honesty:** no invented metrics, testimonials, logo strips, uptime numbers or fake serial numbers. No sample names like John Doe or Acme. No strip of big numbers under the hero.
+- **Small text matters too.** Errors explain the fix without "Oops" or "!". Empty states say what goes here and give one next step. "Successfully" and "please" are filler.
+
+---
+
+## Part 5: Formats
+
+### Landing and marketing pages
+
+Everything above applies directly. The trap to avoid is the template: hero, three equal feature cards, testimonial carousel, pricing, four-column footer. Build sections around the actual content instead.
+
+### App screens and dashboards
+
+- One sans family plus monospace for numbers, tabular numerals, tighter spacing (8 to 32 px).
+- Screenshots and mockups show the real product doing real work, never a fake dashboard made of grey rectangles.
+- Charts have legends and tooltips, use accessible colours, never rely on colour alone, and say where every number came from.
+
+### Slide decks
+
+- A fixed 16:9 stage built at 1920 × 1080 and scaled to fit any screen.
+- First question: will someone present it (one idea and up to three points per slide) or will people read it alone (denser, four to eight points or a few cards)?
+- Too much on a slide means two slides, never smaller text.
+- To agree a style, I show three finished opening slides (a safe one, a bold one, a surprising one) instead of asking abstract questions.
+- One choreographed entrance beats many little effects. Pace follows tone: slow fades for cinematic, 200 to 300 ms for business, serif and space for calm.
+
+### Diagrams
+
+- First ask if a sentence or a small table would do the job better.
+- Limits: about 9 nodes, 12 connectors and 2 highlighted elements. Beyond that, one overview plus separate detail diagrams.
+- Cutting is usually the best edit.
+- Connectors are right-angled, never diagonal, never overlapping, with labels of about 14 characters on a solid background.
+- Each category gets a fixed colour; the legend sits in a strip along the bottom. No shadows, small corner radii.
+- Everything must make sense in a static screenshot. Nothing important lives only on hover.
+- Typical types: architecture, flowchart, sequence, state machine, entity relationship, timeline, swimlane, 2 × 2 matrix, tree, layer stack, Sankey, Gantt, user journey.
+
+### Scroll-driven story pages
+
+- One art style across every scene. Clip joins are invisible and the camera never reverses at a join.
+- Energy lives inside the clips; the scroll mapping stays simple.
+- Per scene: a tiny label, a short title, one sentence.
+- Reduced-motion users see still frames.
+- AI video generation costs money, so it needs an explicit go-ahead.
+
+### Handing over a design system
+
+Keep one DESIGN.md as the single reference: mood, every colour with name, value and purpose, type choices, component styles, layout rules. When prompting a design tool, use precise interface terms ("header with logo on the left and three nav links on the right") instead of vague ones ("a menu at the top").
+
+### Borrowing from other sites
+
+Study the structure and write the recipe down in my own words. Only rebuild a site I own or have permission to copy. Other people's fonts, logos, photos and text stay theirs.
+
+---
+
+## Part 6: Ship check
+
+A page ships only if every answer below is **no**.
+
+- [ ] Any purple, blue or cyan gradient, gradient text, glow blob or stock indigo?
+- [ ] A small capital label sitting above a heading?
+- [ ] The hero, three cards, call to action, four-column footer template?
+- [ ] Emoji icons, fake device or browser frames, dot-separated meta strings, a "Learn more" link with an arrow?
+- [ ] Anything invented: stats, quotes, logos, names, success messages?
+- [ ] An overused headline font, more than two typefaces, pure black or white?
+- [ ] A card in a card, a card with both border and shadow, the same hover on every card?
+- [ ] `transition: all`, bounce, parallax text, fade-in on every section, no reduced-motion version?
+- [ ] Buzzwords, the "not X, it's Y" twist, or a button that doesn't start with a verb?
+- [ ] Sideways scroll at 320 px, a missing focus ring, or text under 4.5:1?
+- [ ] A page that ends on a lonely email sign-up?
+
+Then I score the page 1 to 5 on hierarchy, finish, specificity, restraint and variety, and rework anything under 3. Last, I check it in a real browser at 320, 390, 768, 1024, 1280, 1440 and 1920 px wide, plus 200% zoom, reduced motion and dark mode.
+
+---
+
+## Part 7: Apple-style mode
+
+My own take on the calm, premium feel of Apple's software, translated to the web. It's inspired by Apple's publicly shared design thinking, but the ideas and wording here are mine. I never use Apple's logo, product names, icons, photos or copy, and nothing I build should look like it came from Apple.
+
+### What I check for
+
+- **One job.** The page's purpose fits in one sentence, and anything that doesn't serve it goes.
+- **People stay in control.** They reach their goal fast, can skip any intro, and can undo or back out of any action.
+- **Data handled openly.** I explain what happens to personal information before asking for it, and ask only for what's needed.
+- **Nothing surprising.** Navigation, icons and controls work the way people expect, and a control behaves the same everywhere it appears.
+- **Works for every input.** Touch, mouse, keyboard and screen reader, with controls that stay in place as the window resizes.
+- **Clear, not empty.** The aim is clarity, not fewer elements. Important things are close at hand, everything else recedes, and labels use as few words as stay clear.
+- **Finished at every size.** Smooth movement, careful words, no rough edges, whatever the screen.
+- **One feeling.** I choose the single emotion the page should leave (calm, excitement, focus) and let it steer every choice, without ever slowing the task down.
+
+### Layout
+
+- Importance comes from position, grouping and size before extra backgrounds, borders or colour. Bars and toolbars stay plain.
+- Content is the star. Controls float lightly above it and don't fight for attention.
+- Toolbar items are grouped by purpose and frequency; rarely used ones go into a menu. The main action sits apart and is the only tinted control.
+- An icon and a separate text label never sit so close they look like one button.
+- Each component has the same parts in the same order at every size, and each action keeps the same icon everywhere. If there's no obvious icon, I use a word.
+
+### Corners
+
+- Three kinds only: fixed radius, pill (half the height), or derived from the parent (parent radius minus padding).
+- Anything rounded inside something rounded is concentric, so no corner looks pinched or flared.
+- Pills for touch targets and standout buttons; small rounded rectangles for dense desktop controls.
+
+### Frosted glass, used sparingly
+
+- Only for the floating control layer: top bar, tab bar, toolbar, popover. Never for content cards or whole sections.
+- My starting recipe: a slightly tinted, semi-transparent fill, a background blur near 20 px with a little extra saturation, a faint bright inner edge, and the concentric radius.
+- Over busy imagery, dim what's behind a modal glass panel. For a panel opened for focused work, make it more solid.
+- Always ship a solid fallback for `@media (prefers-reduced-transparency: reduce)` and for browsers without `backdrop-filter`. Text on glass passes 4.5:1 against the busiest content that can scroll under it.
+- Controls stay mostly neutral so the content's colour shows through. Only the main action is tinted.
+- Where a floating bar overlaps scrolling content, one soft fade at its edge. Never several, and never darkening the content itself.
+
+### Type, colour and motion here
+
+- This is the one place I allow the system font stack: `system-ui, -apple-system, "SF Pro Text", "Segoe UI", sans-serif`, so Apple devices show their own built-in font. I never download, bundle or self-host Apple's fonts; their licence only covers Apple platforms.
+- Big, confident, tightly tracked headlines. Heavier, left-aligned type for alerts, onboarding and headings. Lots of whitespace.
+- Respect the visitor's text size: sizes in `rem`, layouts that still work at 200% text.
+- Separate colour tuning for light, dark and high contrast (`prefers-contrast: more`), never a simple inversion.
+- Motion is calm and physical: springs without overshoot, panels and menus growing out of the control that opened them, transitions that keep people oriented.
+- Touch targets at least 44 × 44 px.
+
+### Apple-style check
+
+- [ ] Purpose fits in one sentence.
+- [ ] Content leads; controls float lightly above it.
+- [ ] Glass only on floating controls, with a solid fallback.
 - [ ] Every nested corner is concentric.
 - [ ] Only the main action is tinted.
 - [ ] Each icon means one thing everywhere.
-- [ ] Every action can be reversed and every walkthrough skipped.
-
-## Sources
-
-Credits and licences for every source are in CREDITS.md at the repo root.
+- [ ] Every action can be undone and every intro skipped.
